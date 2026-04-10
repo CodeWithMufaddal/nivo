@@ -15,19 +15,23 @@ export default function DynamicScreen({
         user: {
             name: "John Doe",
             age: 23,
-            hobby: [{
-                name: "Cricket",
-                level: "BASIC"
-            },
-            {
-                name: "Swimming",
-                level: "MEDIUM"
-            },
-            {
-                name: "Chess",
-                level: "ADVANCE"
-            }]
         },
+        hobby: [{
+            name: "Cricket",
+            level: "BASIC",
+            tags: ['sports', 'hobby', 'national-game']
+        },
+        {
+            name: "Swimming",
+            level: "MEDIUM",
+             
+            tags: ['sports', 'fun', 'national-game']
+        },
+        {
+            name: "Chess",
+            level: "ADVANCE",
+            tags: ['indoor', 'love', 'game']
+        }],
         hasAddresses: true,
         addresses: [
             {

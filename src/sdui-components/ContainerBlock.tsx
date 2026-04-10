@@ -68,9 +68,9 @@ export default function ContainerBlock({
                 }
 
                 return (
-                    <View key={index}>
+                    <React.Fragment key={index}>
                         {renderComponent(item, onAction, screenData)}
-                    </View>
+                    </React.Fragment>
                 )
             })}
         </View>
@@ -83,6 +83,7 @@ const styles = StyleSheet.create({
     },
 
     row: {
+        borderWidth:1,
         flexDirection: "row",
     },
 

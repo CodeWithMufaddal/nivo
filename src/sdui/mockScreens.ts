@@ -30,7 +30,48 @@ export const homeScreen: SDUIScreen = {
                 ],
             },
         },
-
+        {
+            type: "container",
+            when: { key: "hobby", exists: true },
+            props: {
+                layout: "column",
+                items: [
+                    {
+                        type: "text",
+                        props: {
+                            value: "My Hobbies",
+                            variant: "title",
+                        },
+                    },
+                    {
+                        type: "container",
+                        props: {
+                            layout:'row',
+                            items: [{
+                                type: "forEach",
+                                collection: "hobby",
+                                itemName: "hob",
+                                template: {
+                                    type: "container",
+                                    props: {
+                                        layout: "row",
+                                        items: [
+                                            {
+                                                type: "text",
+                                                props: {
+                                                    value: "{{hob.name}}",
+                                                    variant: "body",
+                                                },
+                                            },
+                                        ],
+                                    },
+                                }
+                            }]
+                        }
+                    },
+                ],
+            },
+        },
         {
             type: "container",
             when: { key: "addresses", exists: true },
@@ -62,28 +103,36 @@ export const homeScreen: SDUIScreen = {
                         },
                     },
 
-                    // LIST
                     {
-                        type: "forEach",
+                        type: "container",
                         when: { key: "hasAddresses", equals: true },
-                        collection: "addresses",
-                        itemName: "address",
-                        template: {
-                            type: "container",
-                            props: {
-                                layout: "column",
-                                items: [
-                                    {
-                                        type: "text",
+                        props: {
+                            layout: "row",
+                            items: [
+                                {
+                                    type: "forEach",
+                                    collection: "addresses",
+                                    itemName: "address",
+                                    template: {
+                                        type: "container",
                                         props: {
-                                            value: "{{address.city}}",
-                                            variant: "body",
+                                            layout: "row",
+                                            items: [
+                                                {
+                                                    type: "text",
+                                                    props: {
+                                                        value: "{{address.city}}",
+                                                        variant: "body",
+                                                    },
+                                                },
+                                            ],
                                         },
                                     },
-                                ],
-                            },
+                                },
+                            ],
                         },
                     },
+
                 ],
             },
         },
@@ -95,7 +144,7 @@ export const homeScreen: SDUIScreen = {
                 items: [
                     {
                         type: "button",
-                        when: { key: "isLoggedIn", equals: true },
+                        when: { key: "isLoggedIn", equals: false },
                         props: {
                             label: "Go to Profile",
                             variant: "primary",
@@ -104,7 +153,7 @@ export const homeScreen: SDUIScreen = {
                     },
                     {
                         type: "button",
-                        when: { key: "isLoggedIn", equals: false },
+                        when: { key: "isLoggedIn", equals: true },
                         props: {
                             label: "Login",
                             variant: "primary",

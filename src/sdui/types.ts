@@ -73,8 +73,7 @@ export type ContainerComponent = BaseNode & {
    ACTIONS
 ======================= */
 
-export type SDUIAction =
-    | NavigateAction
+export type SDUIAction = "goBack" | NavigateAction
 
 export type NavigateAction = {
     type: "navigate"
