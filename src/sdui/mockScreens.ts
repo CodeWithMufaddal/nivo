@@ -74,7 +74,7 @@ export const homeScreen: SDUIScreen = {
         },
         {
             type: "container",
-            when: { key: "addresses", exists: true },
+            when: { key: "addresses", exists: true },   
             props: {
                 layout: "column",
                 items: [
